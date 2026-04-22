@@ -2,7 +2,8 @@ import requests
 import os
 import threading
 
-DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1482258950391988274/NAZ0rVM_4ViJSnhFlVX8Oyfkjw6gZfS1lvsUAoaW6b4-pQaQ597a5eiTDi8OhuH2ANOm"
+
+DISCORD_WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK_URL")
 
 def send_scam_alert_webhook(analysis_data: dict):
     """

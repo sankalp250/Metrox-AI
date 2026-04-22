@@ -10,7 +10,7 @@ import requests
 from pathlib import Path
 from typing import Optional, List, Dict
 
-ETHERSCAN_API_KEY = os.getenv("ETHERSCAN_API_KEY", "86PQ988S2PM22W4RDZM6HRZXQSY7SRSPT1")
+ETHERSCAN_API_KEY = os.getenv("ETHERSCAN_API_KEY")
 ETHERSCAN_V2_BASE = "https://api.etherscan.io/v2/api"
 
 # Simple file-based cache
