@@ -8,10 +8,12 @@ const pool = new Pool({
 })
 
 export const POST = async (req: NextRequest) => {
+  console.log("🔔 Stripe Webhook Received")
   const body = await req.text()
   const sig = req.headers.get("stripe-signature")
 
   if (!sig || !process.env.STRIPE_WEBHOOK_SECRET) {
+    console.error("❌ Webhook signature or secret missing")
     return new NextResponse("Webhook signature error", { status: 400 })
   }
 
@@ -23,8 +25,9 @@ export const POST = async (req: NextRequest) => {
       sig,
       process.env.STRIPE_WEBHOOK_SECRET
     )
+    console.log(`✅ Event verified: ${event.type} [${event.id}]`)
   } catch (err: any) {
-    console.error(`Webhook signature verification failed: ${err.message}`)
+    console.error(`❌ Webhook signature verification failed: ${err.message}`)
     return new NextResponse(`Webhook Error: ${err.message}`, { status: 400 })
   }
 
@@ -35,11 +38,16 @@ export const POST = async (req: NextRequest) => {
         const userId = session.metadata?.userId
         const tier = session.metadata?.tier
 
+        console.log(`📦 Processing checkout.session.completed for user ${userId}, tier: ${tier}`)
+
         if (userId && tier) {
-          await pool.query(
+          const result = await pool.query(
             'UPDATE "user" SET plan = $1, subscription_status = $2, stripe_subscription_id = $3 WHERE id = $4',
             [tier, "active", session.subscription, userId]
           )
+          console.log(`✨ Database update successful for user ${userId}. Rows affected: ${result.rowCount}`)
+        } else {
+          console.error("⚠️ Missing userId or tier in session metadata", session.metadata)
         }
         break
 
@@ -47,19 +55,22 @@ export const POST = async (req: NextRequest) => {
         const subscription = event.data.object as any
         const deletedUserId = subscription.metadata?.userId
 
+        console.log(`🗑️ Processing customer.subscription.deleted for user ${deletedUserId}`)
+
         if (deletedUserId) {
           await pool.query(
             'UPDATE "user" SET plan = $1, subscription_status = $2 WHERE id = $3',
             ["free", "expired", deletedUserId]
           )
+          console.log(`📉 User ${deletedUserId} downgraded to free plan`)
         }
         break
 
       default:
-        console.log(`Unhandled event type ${event.type}`)
+        console.log(`ℹ️ Unhandled event type ${event.type}`)
     }
   } catch (err: any) {
-    console.error("Database error:", err)
+    console.error("❌ Database error during webhook processing:", err)
     return new NextResponse("Database error", { status: 500 })
   }
 

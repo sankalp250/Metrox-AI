@@ -1,5 +1,5 @@
 """
-Kryptos – Auth API routes.
+Metrox – Auth API routes.
 POST /auth/nonce   → get a nonce for the wallet
 POST /auth/verify  → verify signature, return JWT
 GET  /auth/me      → return current user info
@@ -171,7 +171,7 @@ def create_discord_link_request(body: DiscordLinkRequestBody, db: Session = Depe
     expires_at_iso = expires_at.strftime("%Y-%m-%dT%H:%M:%SZ")
 
     message = (
-        "Kryptos wants you to sign this message to link your wallet with Discord.\n\n"
+        "Metrox wants you to sign this message to link your wallet with Discord.\n\n"
         f"Discord ID: {discord_id}\n"
         f"Token: {token}\n"
         f"Nonce: {nonce}\n"

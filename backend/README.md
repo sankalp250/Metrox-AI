@@ -415,8 +415,8 @@ Wallet login uses SIWE-style flows: nonce → signed message → JWT for protect
 
 ```bash
 pip install discord.py aiohttp
-set KRYPTOS_DISCORD_TOKEN=your_token
-set KRYPTOS_API_URL=http://127.0.0.1:8000
+set Metrox_DISCORD_TOKEN=your_token
+set Metrox_API_URL=http://127.0.0.1:8000
 python bots/discord_bot.py
 ```
 
@@ -432,13 +432,8 @@ Load `chrome-extension/` via Chrome **Load unpacked** (Manifest V3).
 4. Open a pull request  
 
 ---
-
-## License
-
-MIT — see [LICENSE](LICENSE).
-
 ---
 
 <p align="center">
-  Kryptos backend &amp; ML
+  Metrox backend &amp; ML
 </p>

@@ -32,11 +32,6 @@ export default function Home() {
       <UseCasesSection />
       <PathBeamDivider />
       <StatsSection />
-      <PathBeamDivider />
-      <CommunitySection />
-      <PathBeamDivider />
-      <CtaSection />
-      <Footer />
     </>
   );
 }

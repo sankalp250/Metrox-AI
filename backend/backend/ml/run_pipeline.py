@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-run_pipeline.py — CLI entry point for the Kryptos ML pipeline.
+run_pipeline.py — CLI entry point for the Metrox ML pipeline.
 
 Usage:
     python -m ml.run_pipeline                                 # synthetic data
@@ -29,7 +29,7 @@ from ml.data_loader import fetch_neighborhood, save_transactions
 def _pretty_print_report(output: dict) -> None:
     """Human-friendly console output."""
     print("\n" + "=" * 72)
-    print("  KRYPTOS — Coordinated Anomaly Detection Report")
+    print("  Metrox — Coordinated Anomaly Detection Report")
     print("=" * 72)
 
     print(f"\n  Graph : {output['graph_summary']['num_wallets']} wallets, "
@@ -69,7 +69,7 @@ def _pretty_print_report(output: dict) -> None:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Kryptos ML Pipeline")
+    parser = argparse.ArgumentParser(description="Metrox ML Pipeline")
     parser.add_argument(
         "-f", "--file",
         type=str,

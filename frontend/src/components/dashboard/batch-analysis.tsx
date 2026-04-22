@@ -335,18 +335,18 @@ export default function BatchAnalysis() {
                     </td>
                     <td className={cn("px-3 py-2 font-semibold", riskColor)}>
                       {typeof result.risk_score === "number"
-                          ? result.risk_score.toFixed(0)
-                          : "N/A"}
+                        ? result.risk_score.toFixed(0)
+                        : "N/A"}
                     </td>
                     <td className={cn("px-3 py-2", riskColor)}>
                       {result.risk_label || "Unknown"}
                     </td>
                     <td className="px-3 py-2 text-[#BFBFBF]">
                       {result.error
-                          ? "-"
-                          : result.flags?.length
-                            ? result.flags.slice(0, 2).join(" | ")
-                            : "None"}
+                        ? "-"
+                        : result.flags?.length
+                          ? result.flags.slice(0, 2).join(" | ")
+                          : "None"}
                     </td>
                     <td className={cn("px-3 py-2", result.error ? "text-white font-bold" : "text-gray-400")}>
                       {result.error ? result.error : "Complete"}
@@ -370,7 +370,7 @@ export default function BatchAnalysis() {
                               const url = window.URL.createObjectURL(blob);
                               const link = document.createElement("a");
                               link.href = url;
-                              link.download = `kryptos-report-${result.address}.pdf`;
+                              link.download = `Metrox-report-${result.address}.pdf`;
                               document.body.appendChild(link);
                               link.click();
                               document.body.removeChild(link);

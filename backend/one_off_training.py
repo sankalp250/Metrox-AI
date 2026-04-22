@@ -16,7 +16,7 @@ from sklearn.metrics import (
 import json
 
 # Add project to path
-sys.path.insert(0, 'c:/Users/ARYADEEP/Desktop/kryptos')
+sys.path.insert(0, 'c:/Users/ARYADEEP/Desktop/Metrox')
 
 from ml import train_iforest, features
 from ml.train_rf_enriched import load_labeled_data, _split_by_address

@@ -1,4 +1,4 @@
-// ── Kryptos Chrome Extension — Popup Logic ──────────────────────────────────
+// ── Metrox Chrome Extension — Popup Logic ──────────────────────────────────
 
 const DEFAULT_API = "http://localhost:8000";
 
@@ -73,7 +73,7 @@ async function scanAddress(address) {
   } catch (err) {
     resultArea.innerHTML = `
       <div class="error">
-        ⚠️ Could not reach Kryptos API.<br />
+        ⚠️ Could not reach Metrox API.<br />
         <small>${err.message}</small><br /><br />
         Make sure the backend is running at <strong>${api}</strong>
       </div>`;

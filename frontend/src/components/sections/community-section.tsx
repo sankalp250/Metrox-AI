@@ -158,7 +158,7 @@ export default function CommunitySection() {
               </h3>
               <p className="mt-4 font-array text-sm leading-relaxed text-[#888888] sm:text-base">
                 Hover over any wallet address on Etherscan, BscScan, or
-                PolygonScan and see its Kryptos risk score instantly — without
+                PolygonScan and see its Metrox risk score instantly — without
                 leaving the page.
               </p>
 
@@ -238,7 +238,7 @@ export default function CommunitySection() {
                 on-chain security.
               </p>
               <p className="mt-2 font-array text-sm text-[#00FF94]">
-                Telegram bot: @Kryptos_scan_bot
+                Telegram bot: @Metrox_scan_bot
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">
@@ -260,7 +260,7 @@ export default function CommunitySection() {
                   Join Discord
                 </Link>
                 <Link
-                  href="https://t.me/Kryptos_scan_bot"
+                  href="https://t.me/Metrox_scan_bot"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full border border-[#1A1A1A] bg-[#111111] px-6 py-3 font-array text-sm tracking-tight text-white transition-all duration-300 hover:border-[#2A2A2A] hover:bg-[#151515]"

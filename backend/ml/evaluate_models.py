@@ -1,5 +1,5 @@
 """
-evaluate_models.py — Evaluate accuracy of the trained Kryptos ML models.
+evaluate_models.py — Evaluate accuracy of the trained Metrox ML models.
 
 Loads the saved Isolation Forest + Random Forest from models/ and runs
 them against labeled wallet data with a held-out test split.
@@ -303,7 +303,7 @@ def evaluate_full_pipeline(rf, iforest, scaler, df, test_size=0.2):
 def main():
     print()
     print("╔" + "═" * 63 + "╗")
-    print("║    KRYPTOS ML MODEL ACCURACY EVALUATION                       ║")
+    print("║    Metrox ML MODEL ACCURACY EVALUATION                       ║")
     print("╚" + "═" * 63 + "╝")
     print()
 

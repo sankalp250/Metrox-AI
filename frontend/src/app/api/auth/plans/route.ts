@@ -4,8 +4,8 @@ export const revalidate = 3600; // Cache for 1 hour
 
 export async function GET() {
   try {
-    const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "https://kryptos-backend-uq36.onrender.com";
-    
+    const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "https://Metrox-backend-uq36.onrender.com";
+
     const response = await fetch(`${API_BASE_URL}/auth/plans`, {
       method: "GET",
       mode: "cors",

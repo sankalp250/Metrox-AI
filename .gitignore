@@ -21,7 +21,7 @@ contracts/.env
 *.db
 *.sqlite
 metrox.db
-kryptos.db
+Metrox.db
 .cache/
 data/*.json
 data/*.csv

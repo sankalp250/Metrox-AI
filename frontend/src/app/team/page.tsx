@@ -7,30 +7,37 @@ import { motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Navbar from "@/components/layout/navbar";
-import Footer from "@/components/layout/footer";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const teamMembers = [
   {
-    image: "/images/Ashish.jpg",
-    name: "Ashish R. Das",
-    role: "Full-Stack Web3 Dev",
-    github: "https://github.com/0day-Ashish",
+    image: "/images/placeholder.jpg",
+    name: "Sankalp Singh",
+    role: "Lead Developer",
+    github: "https://github.com/sankalp250",
     twitter: "https://twitter.com/",
-    linkedin: "https://linkedin.com/in/arddev/",
-    website: "https://arddev.in",
-  },
-  {
-    image: "/images/Aryadeep.jpeg",
-    name: "Aryadeep Roy",
-    role: "ML Developer",
-    github: "https://github.com",
-    twitter: "https://twitter.com",
-    linkedin: "https://linkedin.com",
+    linkedin: "https://www.linkedin.com/in/sankalp-singh-35b827250/",
     website: "",
   },
-  
+  {
+    image: "/images/placeholder.jpg",
+    name: "Abhijhon Chatterjee",
+    role: "Core Developer",
+    github: "https://github.com/Abhijon/",
+    twitter: "https://twitter.com/",
+    linkedin: "https://linkedin.com/",
+    website: "",
+  },
+  {
+    image: "/images/placeholder.jpg",
+    name: "Ankush Mallick",
+    role: "Core Developer",
+    github: "https://github.com/Ankush-22",
+    twitter: "https://twitter.com/",
+    linkedin: "https://linkedin.com/",
+    website: "",
+  },
 ];
 
 const containerVariants = {
@@ -206,13 +213,13 @@ export default function TeamPage() {
             ref={headingRef}
             className="font-array mt-5 text-[clamp(2.2rem,5.5vw,4.5rem)] leading-[1.0] tracking-[-0.03em] text-white"
           >
-            Built by <span className="text-[#888888]">Team 0day</span>
+            Built by <span className="text-[#888888]">Team Metrox</span>
           </h1>
           <p
             ref={subtitleRef}
             className="mx-auto mt-6 max-w-xl font-array text-base leading-relaxed text-[#555555] sm:text-lg"
           >
-            A focused duo of engineers building open, trustworthy
+            A focused trio of engineers building open, trustworthy
             on-chain intelligence for everyone.
           </p>
         </div>
@@ -318,7 +325,6 @@ export default function TeamPage() {
         </motion.div>
       </section>
 
-      <Footer />
     </div>
   );
 }

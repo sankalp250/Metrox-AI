@@ -16,7 +16,7 @@ interface ChatMessage {
 const STARTER_MESSAGE: ChatMessage = {
   role: "assistant",
   content:
-    "Welcome to Kryptos AI. I can help you analyze wallet risks, provide real-time market data, and answer technical questions about 14+ EVM chains. How can I assist you today?",
+    "Welcome to Metrox AI. I can help you analyze wallet risks, provide real-time market data, and answer technical questions about 14+ EVM chains. How can I assist you today?",
 }
 
 export default function ChatWidget() {
@@ -26,7 +26,7 @@ export default function ChatWidget() {
   const [isLoading, setIsLoading] = useState(false)
   const [messages, setMessages] = useState<ChatMessage[]>([STARTER_MESSAGE])
   const [error, setError] = useState<string | null>(null)
-  
+
   const scrollRef = useRef<HTMLDivElement>(null)
 
   const isPro = useMemo(() => {
@@ -112,7 +112,7 @@ export default function ChatWidget() {
             <div className="flex items-center gap-2">
               <Bot className="h-4 w-4 text-[#00FF94]" />
               <div>
-                <p className="text-sm font-semibold text-white">Kryptos AI</p>
+                <p className="text-sm font-semibold text-white">Metrox AI</p>
                 <p className="text-[11px] text-gray-500">
                   {isAuthenticated
                     ? isPro
@@ -131,7 +131,7 @@ export default function ChatWidget() {
             </button>
           </div>
 
-          <div 
+          <div
             ref={scrollRef}
             className="chat-messages flex-1 space-y-3 overflow-y-auto p-4"
             style={{
@@ -146,11 +146,10 @@ export default function ChatWidget() {
                 className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}
               >
                 <div
-                  className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm leading-relaxed ${
-                    message.role === "user"
+                  className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm leading-relaxed ${message.role === "user"
                       ? "bg-[#00FF94] text-black shadow-[0_2px_10px_rgba(0,255,148,0.2)]"
                       : "border border-[#1A1A1A] bg-[#111111] text-gray-100"
-                  }`}
+                    }`}
                 >
                   {message.role === "assistant" ? (
                     <div className="prose prose-invert prose-sm max-w-none">
@@ -206,7 +205,7 @@ export default function ChatWidget() {
             <MessageCircle className="h-5 w-5 text-[#00FF94]" />
             <span className="absolute -top-1 -right-1 h-2 w-2 animate-pulse rounded-full bg-[#00FF94]" />
           </div>
-          Ask Kryptos AI
+          Ask Metrox AI
         </button>
       )}
     </div>

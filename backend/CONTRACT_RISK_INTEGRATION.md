@@ -1,7 +1,7 @@
 <br/>## Contract Risk Integration - Implementation Guide
 
 ## Overview
-Successfully integrated NLP-based smart contract risk scoring into the Kryptos ML pipeline. Contract risk is now computed for all wallets based on their interactions with smart contracts, and incorporated into the final risk score alongside Random Forest and GNN predictions.
+Successfully integrated NLP-based smart contract risk scoring into the Metrox ML pipeline. Contract risk is now computed for all wallets based on their interactions with smart contracts, and incorporated into the final risk score alongside Random Forest and GNN predictions.
 
 ---
 

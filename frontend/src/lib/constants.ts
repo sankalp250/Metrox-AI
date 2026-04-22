@@ -30,7 +30,6 @@ export const SIDEBAR_ITEMS = [
   { id: "wallet-scanner", label: "Wallet Scanner", icon: "Search" },
   { id: "wallet-scanner/contract-report", label: "Contract Report", icon: "FileCode" },
   { id: "batch-analysis", label: "Batch Analysis", icon: "Zap" },
-  { id: "risk-reports", label: "Risk Reports", icon: "FileWarning" },
   { id: "pricing", label: "Pricing", icon: "CreditCard" },
   { id: "profile", label: "Profile", icon: "User" },
   { id: "settings", label: "Settings", icon: "Settings" },
@@ -152,9 +151,17 @@ export const CHAINS: ChainInfo[] = [
   },
   {
     id: 11155111,
-    name: "Sepolia (Testnet)",
+    name: "Sepolia Testnet",
     short: "SEP",
     explorer: "https://sepolia.etherscan.io",
+    native: "ETH",
+    color: "#627EEA",
+  },
+  {
+    id: 17000,
+    name: "Ethereum Testnet",
+    short: "HOLESKY",
+    explorer: "https://holesky.etherscan.io",
     native: "ETH",
     color: "#627EEA",
   },
@@ -163,11 +170,11 @@ export const CHAINS: ChainInfo[] = [
 export const CHAIN_MAP = Object.fromEntries(CHAINS.map((c) => [c.id, c]));
 
 export const MAINNET_CHAINS = CHAINS.filter(
-  (c) => c.id !== 84532 && c.id !== 11155111,
+  (c) => c.id !== 84532 && c.id !== 11155111 && c.id !== 17000,
 );
 
 export const TESTNET_CHAINS = CHAINS.filter(
-  (c) => c.id === 84532 || c.id === 11155111,
+  (c) => c.id === 84532 || c.id === 11155111 || c.id === 17000,
 );
 
 export const NETWORKS = CHAINS.map((c) => c.short);

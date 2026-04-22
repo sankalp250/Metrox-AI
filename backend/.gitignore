@@ -12,7 +12,7 @@ backend/.cache
 backend/venv
 
 # Database
-backend/kryptos.db
+backend/Metrox.db
 
 # Backend — no Node artifacts
 backend/package.json

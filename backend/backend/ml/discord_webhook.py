@@ -32,7 +32,7 @@ def send_scam_alert_webhook(analysis_data: dict):
                 flags_text = "No specific flags detected."
                 
             payload = {
-                "content": "🚨 **High Risk Wallet Detected by Kryptos**",
+                "content": "🚨 **High Risk Wallet Detected by Metrox**",
                 "embeds": [
                     {
                         "title": f"Scam Alert: {label}",
@@ -57,7 +57,7 @@ def send_scam_alert_webhook(analysis_data: dict):
                             }
                         ],
                         "footer": {
-                            "text": "Kryptos Automated Scanner"
+                            "text": "Metrox Automated Scanner"
                         }
                     }
                 ]

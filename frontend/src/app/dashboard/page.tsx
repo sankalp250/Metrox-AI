@@ -335,10 +335,10 @@ function DashboardContent() {
                 <div className="flex h-6 w-6 items-center justify-center rounded bg-white">
                   <span className="text-xs font-bold text-black">K</span>
                 </div>
-                <span className="text-sm font-medium text-gray-400">KRYPTOS</span>
+                <span className="text-sm font-medium text-gray-400">Metrox</span>
               </div>
               <p className="text-xs text-gray-600">
-                © 2026 KRYPTOS. Blockchain Intelligence Platform.
+                © 2026 Metrox. Blockchain Intelligence Platform.
               </p>
             </div>
           </motion.footer>

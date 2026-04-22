@@ -22,7 +22,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>("light");
 
   useEffect(() => {
-    const stored = localStorage.getItem("kryptos-theme") as Theme | null;
+    const stored = localStorage.getItem("Metrox-theme") as Theme | null;
     const prefersDark = window.matchMedia(
       "(prefers-color-scheme: dark)",
     ).matches;
@@ -33,7 +33,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   const setTheme = (newTheme: Theme) => {
     setThemeState(newTheme);
-    localStorage.setItem("kryptos-theme", newTheme);
+    localStorage.setItem("Metrox-theme", newTheme);
     document.documentElement.setAttribute("data-theme", newTheme);
   };
 

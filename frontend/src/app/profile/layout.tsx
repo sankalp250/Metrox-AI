@@ -3,7 +3,7 @@ import Sidebar from "@/components/dashboard/sidebar"
 import Header from "@/components/dashboard/header"
 
 export const metadata: Metadata = {
-  title: "KRYPTOS — Profile",
+  title: "Metrox — Profile",
   description: "Manage your account and subscription",
 }
 

@@ -386,7 +386,7 @@ if __name__ == "__main__":
 
     print()
     print("╔" + "═" * 68 + "╗")
-    print("║   KRYPTOS — Leakage-Safe GraphSAGE Training                     ║")
+    print("║   Metrox — Leakage-Safe GraphSAGE Training                     ║")
     print("╚" + "═" * 68 + "╝")
     print()
 

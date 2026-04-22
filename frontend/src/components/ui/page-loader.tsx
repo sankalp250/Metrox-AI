@@ -51,7 +51,7 @@ export default function PageLoader() {
         ref={textRef}
         className="font-quicktext text-4xl tracking-tight text-[var(--text-primary)] sm:text-5xl"
       >
-        Kryptos
+        Metrox
       </span>
       <div className="mt-6 h-px w-24 overflow-hidden rounded-full bg-[var(--border)]">
         <div

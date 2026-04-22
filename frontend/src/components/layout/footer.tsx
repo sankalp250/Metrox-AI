@@ -11,7 +11,11 @@ gsap.registerPlugin(ScrollTrigger);
 const INPUT_CLASS =
   "w-full border border-[var(--border)] bg-[var(--bg-primary)] px-4 py-3 font-sans text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:border-[var(--text-primary)] focus:outline-none";
 
-export default function Footer() {
+interface FooterProps {
+  hideContactForm?: boolean;
+}
+
+export default function Footer({ hideContactForm = false }: FooterProps) {
   const footerRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const copyrightRef = useRef<HTMLDivElement>(null);
@@ -96,78 +100,82 @@ export default function Footer() {
     >
       <div
         ref={contentRef}
-        className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 gap-16 px-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8 lg:px-8 xl:px-12"
+        className={`relative z-10 mx-auto grid max-w-6xl grid-cols-1 gap-16 px-6 sm:grid-cols-2 ${
+          hideContactForm ? "lg:grid-cols-2 lg:max-w-4xl" : "lg:grid-cols-3"
+        } lg:gap-8 lg:px-8 xl:px-12`}
       >
         {/* Left column — Contact form */}
-        <div>
-          <h3 className="font-sans text-2xl tracking-[-0.02em] text-[var(--text-primary)] sm:text-3xl">
-            Send us a message
-          </h3>
+        {!hideContactForm && (
+          <div>
+            <h3 className="font-sans text-2xl tracking-[-0.02em] text-[var(--text-primary)] sm:text-3xl">
+              Send us a message
+            </h3>
 
-          {success ? (
-            <div className="mt-8 flex items-start gap-3 rounded-sm border border-green-500/30 bg-green-500/10 px-4 py-4">
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-green-500" />
-              <p className="font-sans text-sm text-green-500">
-                Message sent! We&apos;ll get back to you soon.
-              </p>
-            </div>
-          ) : (
-            <form className="mt-8 space-y-3" onSubmit={handleSubmit}>
-              <input
-                type="hidden"
-                name="access_key"
-                value="YOUR_WEB3FORMS_KEY"
-              />
+            {success ? (
+              <div className="mt-8 flex items-start gap-3 rounded-sm border border-green-500/30 bg-green-500/10 px-4 py-4">
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-green-500" />
+                <p className="font-sans text-sm text-green-500">
+                  Message sent! We&apos;ll get back to you soon.
+                </p>
+              </div>
+            ) : (
+              <form className="mt-8 space-y-3" onSubmit={handleSubmit}>
+                <input
+                  type="hidden"
+                  name="access_key"
+                  value="YOUR_WEB3FORMS_KEY"
+                />
 
-              <input
-                type="text"
-                name="name"
-                placeholder="Name"
-                required
-                disabled={submitting}
-                className={INPUT_CLASS}
-              />
-              <input
-                type="email"
-                name="email"
-                placeholder="Email"
-                required
-                disabled={submitting}
-                className={INPUT_CLASS}
-              />
-              <textarea
-                name="message"
-                placeholder="Message"
-                rows={4}
-                required
-                disabled={submitting}
-                className={`${INPUT_CLASS} resize-none`}
-              />
+                <input
+                  type="text"
+                  name="name"
+                  placeholder="Name"
+                  required
+                  disabled={submitting}
+                  className={INPUT_CLASS}
+                />
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="Email"
+                  required
+                  disabled={submitting}
+                  className={INPUT_CLASS}
+                />
+                <textarea
+                  name="message"
+                  placeholder="Message"
+                  rows={4}
+                  required
+                  disabled={submitting}
+                  className={`${INPUT_CLASS} resize-none`}
+                />
 
-              {error && (
-                <p className="font-sans text-xs text-red-500">{error}</p>
-              )}
-
-              <button
-                type="submit"
-                disabled={submitting}
-                className="flex items-center gap-2 border border-[var(--text-primary)] bg-[var(--text-primary)] px-6 py-3 font-sans text-xs uppercase tracking-[0.2em] text-[var(--bg-primary)] transition hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                {submitting ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                    Sending…
-                  </>
-                ) : (
-                  <>
-                    <Send className="h-4 w-4" />
-                    Send Message
-                  </>
+                {error && (
+                  <p className="font-sans text-xs text-red-500">{error}</p>
                 )}
-              </button>
-            </form>
-          )}
-        </div>
+
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="flex items-center gap-2 border border-[var(--text-primary)] bg-[var(--text-primary)] px-6 py-3 font-sans text-xs uppercase tracking-[0.2em] text-[var(--bg-primary)] transition hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {submitting ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      Sending…
+                    </>
+                  ) : (
+                    <>
+                      <Send className="h-4 w-4" />
+                      Send Message
+                    </>
+                  )}
+                </button>
+              </form>
+            )}
+          </div>
+        )}
 
         {/* Middle column — Nav links */}
         <div>
@@ -231,7 +239,7 @@ export default function Footer() {
           {/* Social links */}
           <div className="mt-8 flex items-center gap-4">
             <a
-              href="https://twitter.com/kryptosapp"
+              href="https://twitter.com/Metroxapp"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Twitter / X"

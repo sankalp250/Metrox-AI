@@ -566,7 +566,7 @@ if __name__ == "__main__":
 
     print()
     print("╔" + "═" * 68 + "╗")
-    print("║   KRYPTOS — LEAKAGE-SAFE ENRICHED RF + GNN Training             ║")
+    print("║   Metrox — LEAKAGE-SAFE ENRICHED RF + GNN Training             ║")
     print("╚" + "═" * 68 + "╝")
     print()
 

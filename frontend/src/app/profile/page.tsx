@@ -57,6 +57,12 @@ export default function ProfilePage() {
     }
   }, [user])
 
+  useEffect(() => {
+    if (user?.subscription_status) {
+      setSubscriptionStatus(user.subscription_status)
+    }
+  }, [user?.subscription_status])
+
   if (!isAuthenticated) {
     return (
       <div className="min-h-screen bg-black flex items-center justify-center p-6">

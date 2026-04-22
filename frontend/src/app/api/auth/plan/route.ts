@@ -74,21 +74,43 @@ export async function GET(req: NextRequest) {
     // Get plan from PostgreSQL
     try {
       const result = await pool.query(
-        'SELECT plan FROM "user" WHERE email = $1',
+        'SELECT plan, subscription_status FROM "user" WHERE email = $1',
         [session.user.email]
-      );
+      )
       
-      if (result.rows[0]?.plan && PLAN_LIMITS[result.rows[0].plan]) {
-        return NextResponse.json(PLAN_LIMITS[result.rows[0].plan]);
+      const userDbData = result.rows[0]
+      const planKey = userDbData?.plan || "free"
+      const status = userDbData?.subscription_status || "active"
+      
+      if (PLAN_LIMITS[planKey]) {
+        return NextResponse.json(
+          { 
+            ...PLAN_LIMITS[planKey],
+            subscription_status: status 
+          },
+          {
+            headers: {
+              "Cache-Control": "no-store, max-age=0",
+            },
+          }
+        )
       }
     } catch (dbError) {
-      console.error("Database fetch error:", dbError);
+      console.error("Database fetch error:", dbError)
     }
 
-    return NextResponse.json(PLAN_LIMITS.free);
+    return NextResponse.json(PLAN_LIMITS.free, {
+      headers: {
+        "Cache-Control": "no-store, max-age=0",
+      },
+    })
   } catch (error) {
-    console.error("Error fetching user plan:", error);
-    return NextResponse.json(PLAN_LIMITS.free);
+    console.error("Error fetching user plan:", error)
+    return NextResponse.json(PLAN_LIMITS.free, {
+      headers: {
+        "Cache-Control": "no-store, max-age=0",
+      },
+    })
   }
 }
 

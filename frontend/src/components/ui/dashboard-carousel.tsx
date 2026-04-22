@@ -372,107 +372,6 @@ function TransactionFlowSlide({ isActive }: SlideProps) {
   );
 }
 
-/* ─────────────────────────────────────────
-   Slide 4 — Risk Reports
-───────────────────────────────────────── */
-function RiskReportsSlide({ isActive }: SlideProps) {
-  const [visible, setVisible] = useState(false);
-  useEffect(() => {
-    if (!isActive) { setVisible(false); return; }
-    const t = setTimeout(() => setVisible(true), 300);
-    return () => clearTimeout(t);
-  }, [isActive]);
-
-  const countries = [
-    { name: "United States", wallets: 10, safe: 8, risky: 0 },
-    { name: "British Virgin Islands", wallets: 2, safe: 0, risky: 2 },
-    { name: "India", wallets: 4, safe: 2, risky: 1 },
-  ];
-
-  return (
-    <div className="flex h-full flex-col gap-2 bg-[#000] p-2.5">
-      {/* Header + Tabs */}
-      <div>
-        <p className="mb-1.5 text-[10px] font-bold text-white">Risk Reports</p>
-        <div className="flex gap-1.5">
-          <div className="flex items-center gap-1 rounded-md border border-white bg-white px-2.5 py-1">
-            <svg className="h-2.5 w-2.5 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-            <span className="text-[8px] font-semibold text-black">Known Wallets</span>
-          </div>
-          <div className="flex items-center rounded-md border border-[#1A1A1A] px-2.5 py-1">
-            <span className="text-[8px] text-[#555]">Community Reports</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Safe / Risky labels */}
-      <div className="flex items-center gap-3">
-        <span className="flex items-center gap-1 text-[8px] text-[#888]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#00FF94]" /> Safe Wallets (80+ Trust)
-        </span>
-        <span className="flex items-center gap-1 text-[8px] text-[#888]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#FF3B3B]" /> High Risk / Unknown
-        </span>
-      </div>
-
-      {/* Country rows */}
-      <div className="flex flex-col gap-1.5">
-        {countries.map((c, i) => (
-          <motion.div
-            key={c.name}
-            initial={{ opacity: 0, x: -8 }}
-            animate={visible ? { opacity: 1, x: 0 } : {}}
-            transition={{ delay: 0.1 + i * 0.13 }}
-            className="flex items-center justify-between rounded-lg border border-[#1A1A1A] bg-[#0A0A0A] px-2.5 py-2"
-          >
-            <div className="flex items-center gap-1.5">
-              <svg className="h-3 w-3 text-[#555]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064" />
-              </svg>
-              <span className="text-[8px] font-medium text-white">{c.name}</span>
-              <span className="text-[7px] text-[#555]">({c.wallets} wallets)</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              {c.safe > 0 && (
-                <span className="rounded-full bg-[#00FF94]/10 px-1.5 py-0.5 text-[7px] text-[#00FF94]">{c.safe} safe</span>
-              )}
-              {c.risky > 0 && (
-                <span className="rounded-full bg-[#FF3B3B]/10 px-1.5 py-0.5 text-[7px] text-[#FF3B3B]">{c.risky} risky</span>
-              )}
-              <svg className="h-2.5 w-2.5 text-[#333]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </div>
-          </motion.div>
-        ))}
-      </div>
-
-      {/* Flagged address card */}
-      <motion.div
-        initial={{ opacity: 0, y: 6 }}
-        animate={visible ? { opacity: 1, y: 0 } : {}}
-        transition={{ delay: 0.55 }}
-        className="flex items-center gap-2.5 rounded-lg border border-[#FF3B3B]/25 bg-[#FF3B3B]/5 px-2.5 py-2"
-      >
-        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#FF3B3B]/10">
-          <svg className="h-3.5 w-3.5 text-[#FF3B3B]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-          </svg>
-        </div>
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-1.5">
-            <span className="text-[8px] font-semibold text-white">FTX Exchange (Defunct)</span>
-            <span className="rounded-full bg-[#FF3B3B]/10 px-1.5 py-0.5 text-[7px] text-[#FF3B3B]">High Risk</span>
-          </div>
-          <p className="font-mono text-[7px] text-[#555]">0xc098b2a3aa256d…3a94</p>
-        </div>
-        <span className="text-sm font-bold text-[#FF3B3B]">10</span>
-      </motion.div>
-    </div>
-  );
-}
 
 /* ─────────────────────────────────────────
    Slide 5 — Portfolio Monitor
@@ -554,7 +453,6 @@ export default function DashboardCarousel() {
     { id: "wallet", component: WalletScannerSlide },
     { id: "analytics", component: DashboardAnalyticsSlide },
     { id: "flow", component: TransactionFlowSlide },
-    { id: "reports", component: RiskReportsSlide },
     { id: "portfolio", component: PortfolioSlide },
   ];
 

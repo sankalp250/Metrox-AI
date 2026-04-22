@@ -2,13 +2,13 @@ const https = require("https");
 
 const email = "0day.ashish@gmail.com";
 const plan = "pro";
-const backendUrl = "https://kryptos-backend-uq36.onrender.com";
+const backendUrl = "https://Metrox-backend-uq36.onrender.com";
 const adminKey = process.env.ADMIN_API_KEY || "your-admin-key-here";
 
 const path = `/admin/users/${encodeURIComponent(email)}/plan`;
 
 const options = {
-  hostname: "kryptos-backend-uq36.onrender.com",
+  hostname: "Metrox-backend-uq36.onrender.com",
   port: 443,
   path: path,
   method: "PUT",

@@ -745,7 +745,7 @@ def download_pdf_report(address: str, chain_id: int = Query(default=1)):
         pdf_buffer,
         media_type="application/pdf",
         headers={
-            "Content-Disposition": f'attachment; filename="kryptos-report-{short}.pdf"'
+            "Content-Disposition": f'attachment; filename="metrox-report-{short}.pdf"'
         },
     )
 

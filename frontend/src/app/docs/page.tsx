@@ -49,7 +49,7 @@ const navSections: NavItem[] = [
     label: "Introduction",
     icon: <BookOpen className="h-4 w-4" />,
     children: [
-      { id: "what-is-kryptos", label: "What is Kryptos?" },
+      { id: "what-is-Metrox", label: "What is Metrox?" },
       { id: "core-features", label: "Core Features" },
       { id: "supported-chains", label: "Supported Chains" },
     ],
@@ -698,11 +698,10 @@ function Sidebar({
               toggle(section.id);
               if (section.children?.[0]) onNavigate(section.children[0].id);
             }}
-            className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left font-array text-sm transition-colors ${
-              activeSection === section.id
+            className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left font-array text-sm transition-colors ${activeSection === section.id
                 ? "bg-white/5 text-white"
                 : "text-[#888888] hover:bg-white/[0.03] hover:text-white"
-            }`}
+              }`}
           >
             <span className="flex items-center gap-2.5">
               <span
@@ -739,11 +738,10 @@ function Sidebar({
                     <button
                       key={child.id}
                       onClick={() => onNavigate(child.id)}
-                      className={`rounded-md px-2 py-1.5 text-left font-array text-xs transition-colors ${
-                        activeSection === child.id
+                      className={`rounded-md px-2 py-1.5 text-left font-array text-xs transition-colors ${activeSection === child.id
                           ? "text-[#00FF94]"
                           : "text-[#555555] hover:text-[#888888]"
-                      }`}
+                        }`}
                     >
                       {child.label}
                     </button>
@@ -774,10 +772,10 @@ function DocsContent() {
           </span>
         </div>
         <h1 className="font-array text-[clamp(2rem,4vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-white">
-          Kryptos Documentation
+          Metrox Documentation
         </h1>
         <Paragraph>
-          Welcome to the official Kryptos developer documentation. Kryptos is a
+          Welcome to the official Metrox developer documentation. Metrox is a
           full-stack blockchain intelligence platform combining machine
           learning, graph neural networks, and on-chain data analysis to provide
           real-time risk intelligence across 14 EVM-compatible chains.
@@ -832,10 +830,10 @@ function DocsContent() {
         </div>
       </section>
 
-      {/* What is Kryptos */}
-      <SectionHeading id="what-is-kryptos">What is Kryptos?</SectionHeading>
+      {/* What is Metrox */}
+      <SectionHeading id="what-is-Metrox">What is Metrox?</SectionHeading>
       <Paragraph>
-        Kryptos is an on-chain intelligence platform that assigns a 0–100 risk
+        Metrox is an on-chain intelligence platform that assigns a 0–100 risk
         score to any EVM wallet address. Under the hood, our system processes
         raw transaction graphs through a{" "}
         <span className="text-white">Graph Neural Network (GNN)</span> ensemble
@@ -906,7 +904,7 @@ function DocsContent() {
       {/* Supported Chains */}
       <SectionHeading id="supported-chains">Supported Chains</SectionHeading>
       <Paragraph>
-        Kryptos indexes and analyzes data across 14 EVM-compatible chains. Pass
+        Metrox indexes and analyzes data across 14 EVM-compatible chains. Pass
         a{" "}
         <code className="rounded bg-white/5 px-1.5 py-0.5 font-mono text-xs text-[#00FF94]">
           chain_id
@@ -952,7 +950,7 @@ function DocsContent() {
           href="/auth"
           className="text-[#00FF94] underline underline-offset-2 hover:no-underline"
         >
-          kryptos.io/auth
+          Metrox.io/auth
         </a>{" "}
         and navigate to{" "}
         <strong className="text-white">Settings → API Keys</strong>. Free-tier
@@ -975,7 +973,7 @@ function DocsContent() {
       <CodeBlock
         language="bash"
         code={`curl -X GET \\
-  "https://api.kryptos.io/api/v1/wallet/0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" \\
+  "https://api.Metrox.io/api/v1/wallet/0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" \\
   -H "Authorization: Bearer YOUR_API_KEY" \\
   -H "Content-Type: application/json"`}
       />
@@ -1048,7 +1046,7 @@ function DocsContent() {
       <CodeBlock
         language="bash"
         code={`# Login
-curl -X POST https://api.kryptos.io/auth/login \\
+curl -X POST https://api.Metrox.io/auth/login \\
   -H "Content-Type: application/json" \\
   -d '{"email": "you@example.com", "password": "••••••••"}'
 
@@ -1074,7 +1072,7 @@ const { nonce } = await fetch("/auth/nonce").then(r => r.json());
 
 // 2. Sign the message
 const signature = await signMessage({
-  message: \`Sign in to Kryptos\\nNonce: \${nonce}\`,
+  message: \`Sign in to Metrox\\nNonce: \${nonce}\`,
 });
 
 // 3. Verify and receive JWT
@@ -1117,7 +1115,7 @@ const { access_token } = await fetch("/auth/wallet", {
       <p className="mt-2 font-array text-[15px] leading-relaxed text-[#888888]">
         Base URL:{" "}
         <code className="rounded bg-white/5 px-2 py-0.5 font-mono text-sm text-white">
-          https://api.kryptos.io
+          https://api.Metrox.io
         </code>
       </p>
 
@@ -1149,7 +1147,7 @@ const { access_token } = await fetch("/auth/wallet", {
       <CodeBlock
         language="bash"
         code={`# Force refresh
-curl "https://api.kryptos.io/api/v1/wallet/0xabc...?refresh=true" \\
+curl "https://api.Metrox.io/api/v1/wallet/0xabc...?refresh=true" \\
   -H "Authorization: Bearer YOUR_API_KEY"`}
       />
       <Callout type="info">
@@ -1234,7 +1232,7 @@ curl "https://api.kryptos.io/api/v1/wallet/0xabc...?refresh=true" \\
         Scoring Methodology
       </SectionHeading>
       <Paragraph>
-        The Kryptos risk score (0–100) is a weighted ensemble of four sub-models
+        The Metrox risk score (0–100) is a weighted ensemble of four sub-models
         evaluated on each wallet's transaction graph:
       </Paragraph>
       <div className="my-5 space-y-3">
@@ -1362,7 +1360,7 @@ curl "https://api.kryptos.io/api/v1/wallet/0xabc...?refresh=true" \\
 
       <SectionHeading id="registry-overview">Registry Overview</SectionHeading>
       <Paragraph>
-        Every risk score computed by Kryptos is anchored to a smart contract
+        Every risk score computed by Metrox is anchored to a smart contract
         deployed on <span className="text-white">Base Sepolia</span> (chain ID
         84532). The contract stores a mapping of{" "}
         <code className="rounded bg-white/5 px-1.5 py-0.5 font-mono text-xs text-[#00FF94]">
@@ -1373,7 +1371,7 @@ curl "https://api.kryptos.io/api/v1/wallet/0xabc...?refresh=true" \\
       </Paragraph>
       <Callout type="tip">
         You can verify any score independently by reading the registry contract
-        directly — no need to trust the Kryptos API. The contract is verified
+        directly — no need to trust the Metrox API. The contract is verified
         and open-source.
       </Callout>
       <CodeBlock
@@ -1381,7 +1379,7 @@ curl "https://api.kryptos.io/api/v1/wallet/0xabc...?refresh=true" \\
         code={`// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-interface IKryptosRegistry {
+interface IMetroxRegistry {
     struct RiskEntry {
         uint8   score;        // 0–100
         uint8   riskLabel;    // 0=low 1=moderate 2=high 3=critical
@@ -1557,15 +1555,15 @@ Retry-After: 60   # only present on 429 responses`}
       </SectionHeading>
       <CodeBlock
         language="bash"
-        code={`npm install @kryptos/sdk
+        code={`npm install @Metrox/sdk
 # or
-yarn add @kryptos/sdk`}
+yarn add @Metrox/sdk`}
       />
       <CodeBlock
         language="typescript"
-        code={`import { KryptosClient } from "@kryptos/sdk";
+        code={`import { MetroxClient } from "@Metrox/sdk";
 
-const client = new KryptosClient({ apiKey: process.env.KRYPTOS_API_KEY });
+const client = new MetroxClient({ apiKey: process.env.Metrox_API_KEY });
 
 // Scan a wallet
 const result = await client.wallet.scan("0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045");
@@ -1593,13 +1591,13 @@ const trace = await client.trace.fromTx({
       />
 
       <SectionHeading id="python-sdk">Python SDK</SectionHeading>
-      <CodeBlock language="bash" code={`pip install kryptos-sdk`} />
+      <CodeBlock language="bash" code={`pip install Metrox-sdk`} />
       <CodeBlock
         language="python"
-        code={`from kryptos import KryptosClient
+        code={`from Metrox import MetroxClient
 import os
 
-client = KryptosClient(api_key=os.environ["KRYPTOS_API_KEY"])
+client = MetroxClient(api_key=os.environ["Metrox_API_KEY"])
 
 # Scan a wallet
 result = client.wallet.scan("0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045")
@@ -1616,10 +1614,10 @@ for r in results:
 
 # Async support
 import asyncio
-from kryptos import AsyncKryptosClient
+from Metrox import AsyncMetroxClient
 
 async def main():
-    async with AsyncKryptosClient(api_key=os.environ["KRYPTOS_API_KEY"]) as c:
+    async with AsyncMetroxClient(api_key=os.environ["Metrox_API_KEY"]) as c:
         result = await c.wallet.scan("0xabc...")
         print(result)
 
@@ -1628,7 +1626,7 @@ asyncio.run(main())`}
 
       <SectionHeading id="chrome-extension">Chrome Extension</SectionHeading>
       <Paragraph>
-        The Kryptos Chrome Extension injects a risk badge directly onto any
+        The Metrox Chrome Extension injects a risk badge directly onto any
         Ethereum address found on Etherscan, BscScan, PolygonScan, and 10 other
         block explorers — no copy-pasting required.
       </Paragraph>
@@ -1642,7 +1640,7 @@ asyncio.run(main())`}
           {
             step: "02",
             title: "Connect",
-            desc: "Click the extension icon and sign in with your Kryptos account or API key.",
+            desc: "Click the extension icon and sign in with your Metrox account or API key.",
           },
           {
             step: "03",
@@ -1683,7 +1681,7 @@ asyncio.run(main())`}
           Ready to integrate?
         </p>
         <h2 className="mt-4 font-array text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-          Start building with Kryptos
+          Start building with Metrox
         </h2>
         <p className="mx-auto mt-4 max-w-md font-array text-sm leading-relaxed text-[#888888]">
           Create a free account, grab your API key, and make your first request
@@ -1699,7 +1697,7 @@ asyncio.run(main())`}
             <ArrowRight className="h-4 w-4" />
           </a>
           <a
-            href="mailto:team@kryptos.io"
+            href="mailto:team@Metrox.io"
             className="inline-flex items-center gap-2 rounded-full border border-[#2A2A2A] px-7 py-3 font-array text-sm font-semibold tracking-tight text-[#888888] transition-all hover:border-[#444444] hover:text-white"
           >
             Contact Support
@@ -1787,10 +1785,10 @@ export default function DocsPage() {
               Documentation
             </p>
             <h1 className="mt-3 font-array text-[clamp(2rem,4vw,3rem)] font-semibold tracking-[-0.03em] text-white">
-              Kryptos Developer Docs
+              Metrox Developer Docs
             </h1>
             <p className="mt-3 max-w-2xl font-array text-base leading-relaxed text-[#888888]">
-              Everything you need to integrate Kryptos blockchain intelligence
+              Everything you need to integrate Metrox blockchain intelligence
               into your application — from quick start guides to the full API
               reference.
             </p>
@@ -1898,11 +1896,10 @@ export default function DocsPage() {
                     <button
                       key={child.id}
                       onClick={() => navigateTo(child.id)}
-                      className={`rounded px-2 py-1.5 text-left font-array text-xs transition-colors ${
-                        activeSection === child.id
+                      className={`rounded px-2 py-1.5 text-left font-array text-xs transition-colors ${activeSection === child.id
                           ? "text-[#00FF94]"
                           : "text-[#555555] hover:text-[#888888]"
-                      }`}
+                        }`}
                     >
                       {child.label}
                     </button>

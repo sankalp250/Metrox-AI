@@ -89,13 +89,13 @@ curl -o report.pdf "http://localhost:8000/report/0x1234.../pdf?chain_id=1"
 
 ### Response
 - Content-Type: `application/pdf`
-- Filename: `kryptos-report-{address}.pdf`
+- Filename: `Metrox-report-{address}.pdf`
 - Contains: Traditional wallet analysis + AI security insights
 
 ## PDF Report Structure
 
 ### Page Layout (Updated)
-1. **Header** - Kryptos title, timestamp, "Blockchain Risk Intelligence Report"
+1. **Header** - Metrox title, timestamp, "Blockchain Risk Intelligence Report"
 2. **Target Wallet Info** - Address, chain, balance
 3. **Risk Score** - Overall score with color-coded badge
 4. **Transaction Summary** - TX counts, volume stats
@@ -109,7 +109,7 @@ curl -o report.pdf "http://localhost:8000/report/0x1234.../pdf?chain_id=1"
    - Recommended Action
    - Vulnerabilities (top 5)
    - Key Concerns
-10. **Footer** - Kryptos branding, page number
+10. **Footer** - Metrox branding, page number
 
 ## Technical Details
 

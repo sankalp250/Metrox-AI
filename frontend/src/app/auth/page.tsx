@@ -35,7 +35,7 @@ function AuthPageContent() {
       name: "Free",
       price: "$0",
       period: "forever",
-      description: "Perfect for exploring Kryptos",
+      description: "Perfect for exploring Metrox",
       features: ["5 scans/day", "Basic risk score", "1 blockchain"],
       tier: "free" as const,
     },
@@ -185,7 +185,7 @@ function AuthPageContent() {
           <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-white mb-4">
             <span className="text-xl font-bold text-black">K</span>
           </div>
-          <h1 className="text-3xl font-bold text-white font-quicktext">KRYPTOS</h1>
+          <h1 className="text-3xl font-bold text-white font-quicktext">Metrox</h1>
           <p className="text-gray-400 mt-2">Blockchain Intelligence Platform</p>
         </div>
 
@@ -194,7 +194,10 @@ function AuthPageContent() {
             <>
               <h2 className="text-xl font-semibold text-white mb-6">Create Account</h2>
 
-              <div className="space-y-4">
+              <form 
+                onSubmit={(e) => { e.preventDefault(); handleRegister(); }}
+                className="space-y-4"
+              >
                 <div>
                   <label className="text-sm text-gray-400 mb-1.5 block">Email</label>
                   <div className="relative">
@@ -240,7 +243,7 @@ function AuthPageContent() {
                 {error && <p className="text-red-400 text-sm">{error}</p>}
 
                 <button
-                  onClick={handleRegister}
+                  type="submit"
                   disabled={isLoading}
                   className="w-full bg-white text-black py-2.5 rounded-lg font-medium hover:bg-gray-200 disabled:opacity-50 flex items-center justify-center gap-2"
                 >
@@ -258,6 +261,7 @@ function AuthPageContent() {
                 </div>
 
                 <button
+                  type="button"
                   onClick={handleGoogleSignIn}
                   disabled={isLoading}
                   className="w-full bg-white text-black py-2.5 rounded-lg font-medium hover:bg-gray-200 disabled:opacity-50 flex items-center justify-center gap-2"
@@ -285,11 +289,11 @@ function AuthPageContent() {
 
                 <p className="text-center text-gray-400 text-sm">
                   Already have an account?{" "}
-                  <button onClick={() => { setStep("login"); setError(null) }} className="text-white hover:underline">
+                  <button type="button" onClick={() => { setStep("login"); setError(null) }} className="text-white hover:underline">
                     Sign in
                   </button>
                 </p>
-              </div>
+              </form>
             </>
           )}
 
@@ -297,7 +301,10 @@ function AuthPageContent() {
             <>
               <h2 className="text-xl font-semibold text-white mb-6">Welcome Back</h2>
 
-              <div className="space-y-4">
+              <form 
+                onSubmit={(e) => { e.preventDefault(); handleLogin(); }}
+                className="space-y-4"
+              >
                 <div>
                   <label className="text-sm text-gray-400 mb-1.5 block">Email</label>
                   <div className="relative">
@@ -329,7 +336,7 @@ function AuthPageContent() {
                 {error && <p className="text-red-400 text-sm">{error}</p>}
 
                 <button
-                  onClick={handleLogin}
+                  type="submit"
                   disabled={isLoading}
                   className="w-full bg-white text-black py-2.5 rounded-lg font-medium hover:bg-gray-200 disabled:opacity-50 flex items-center justify-center gap-2"
                 >
@@ -347,6 +354,7 @@ function AuthPageContent() {
                 </div>
 
                 <button
+                  type="button"
                   onClick={handleGoogleSignIn}
                   disabled={isLoading}
                   className="w-full bg-white text-black py-2.5 rounded-lg font-medium hover:bg-gray-200 disabled:opacity-50 flex items-center justify-center gap-2"
@@ -374,11 +382,11 @@ function AuthPageContent() {
 
                 <p className="text-center text-gray-400 text-sm">
                   Don't have an account?{" "}
-                  <button onClick={() => { setStep("register"); setError(null) }} className="text-white hover:underline">
+                  <button type="button" onClick={() => { setStep("register"); setError(null) }} className="text-white hover:underline">
                     Sign up
                   </button>
                 </p>
-              </div>
+              </form>
             </>
           )}
 
@@ -400,8 +408,8 @@ function AuthPageContent() {
                     key={plan.name}
                     onClick={() => handleSelectPlan(plan.tier)}
                     className={`w-full p-4 rounded-lg border text-left transition-all ${selectedPlan === plan.tier
-                        ? "border-white bg-white/10"
-                        : "border-[#1A1A1A] hover:border-gray-600"
+                      ? "border-white bg-white/10"
+                      : "border-[#1A1A1A] hover:border-gray-600"
                       }`}
                   >
                     <div className="flex justify-between items-start">

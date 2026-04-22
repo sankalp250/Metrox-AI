@@ -1,5 +1,5 @@
 """
-pipeline.py — End-to-end orchestration of the Kryptos ML pipeline.
+pipeline.py — End-to-end orchestration of the Metrox ML pipeline.
 
 This is the single entry-point that ties every module together:
 
@@ -36,7 +36,7 @@ def run_pipeline(
     label_store: Optional[LabelStore] = None,
 ) -> Dict[str, Any]:
     """
-    Execute the full Kryptos ML pipeline.
+    Execute the full Metrox ML pipeline.
 
     Parameters
     ----------

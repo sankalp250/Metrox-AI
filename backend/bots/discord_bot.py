@@ -1,5 +1,5 @@
 """
-discord_bot.py — Kryptos Discord Bot for on-demand wallet scanning.
+discord_bot.py — Metrox Discord Bot for on-demand wallet scanning.
 
 Commands:
   /scan <address>     — Scan a wallet and show risk score
@@ -8,12 +8,12 @@ Commands:
   /help               — Show help
 
 Environment variables:
-  KRYPTOS_DISCORD_TOKEN  — Discord bot token
-  KRYPTOS_API_URL        — Backend API URL (default: http://localhost:8000)
+  Metrox_DISCORD_TOKEN  — Discord bot token
+  Metrox_API_URL        — Backend API URL (default: http://localhost:8000)
 
 Usage:
   pip install discord.py aiohttp
-  export KRYPTOS_DISCORD_TOKEN=your_token
+  export Metrox_DISCORD_TOKEN=your_token
   python discord_bot.py
 """
 
@@ -28,8 +28,8 @@ try:
 except ImportError:
     HAS_DISCORD = False
 
-API_URL = os.getenv("KRYPTOS_API_URL", "http://localhost:8000")
-DISCORD_TOKEN = os.getenv("KRYPTOS_DISCORD_TOKEN", "")
+API_URL = os.getenv("Metrox_API_URL", "http://localhost:8000")
+DISCORD_TOKEN = os.getenv("Metrox_DISCORD_TOKEN", "")
 
 
 def risk_emoji(score: int) -> str:
@@ -50,7 +50,7 @@ def risk_color(score: int) -> int:
 
 if HAS_DISCORD:
 
-    class KryptosBot(discord.Client):
+    class MetroxBot(discord.Client):
         def __init__(self):
             intents = discord.Intents.default()
             intents.message_content = True
@@ -61,14 +61,14 @@ if HAS_DISCORD:
         async def setup_hook(self):
             self.session = aiohttp.ClientSession()
             await self.tree.sync()
-            print(f"Kryptos bot ready! Synced {len(self.tree.get_commands())} commands.")
+            print(f"Metrox bot ready! Synced {len(self.tree.get_commands())} commands.")
 
         async def close(self):
             if self.session:
                 await self.session.close()
             await super().close()
 
-    client = KryptosBot()
+    client = MetroxBot()
 
     @client.tree.command(name="scan", description="Scan a wallet address for scam risk")
     @app_commands.describe(address="Ethereum address or ENS name to scan")
@@ -93,7 +93,7 @@ if HAS_DISCORD:
                 description=f"**{label}**",
                 color=risk_color(score),
             )
-            embed.set_author(name="Kryptos Scam Detector")
+            embed.set_author(name="Metrox Scam Detector")
 
             # Address
             addr = data.get("address", address)
@@ -131,13 +131,13 @@ if HAS_DISCORD:
                     inline=False,
                 )
 
-            embed.set_footer(text="Powered by Kryptos AI • github.com/ashishranjandas/kryptos")
+            embed.set_footer(text="Powered by Metrox AI • github.com/ashishranjandas/Metrox")
 
             await interaction.followup.send(embed=embed)
 
         except aiohttp.ClientError as e:
             await interaction.followup.send(
-                f"❌ Could not reach Kryptos API at `{API_URL}`.\n"
+                f"❌ Could not reach Metrox API at `{API_URL}`.\n"
                 f"Make sure the backend is running.\n`{e}`"
             )
         except Exception as e:
@@ -176,7 +176,7 @@ if HAS_DISCORD:
                     color=0x22C55E,
                 )
 
-            embed.set_footer(text="Powered by Kryptos AI")
+            embed.set_footer(text="Powered by Metrox AI")
             await interaction.followup.send(embed=embed)
 
         except Exception as e:
@@ -230,16 +230,16 @@ if HAS_DISCORD:
                         inline=True,
                     )
 
-            embed.set_footer(text="Powered by Kryptos AI")
+            embed.set_footer(text="Powered by Metrox AI")
             await interaction.followup.send(embed=embed)
 
         except Exception as e:
             await interaction.followup.send(f"❌ Error: `{e}`")
 
-    @client.tree.command(name="help", description="Show Kryptos bot help")
+    @client.tree.command(name="help", description="Show Metrox bot help")
     async def help_command(interaction: discord.Interaction):
         embed = discord.Embed(
-            title="🔍 Kryptos Bot — Commands",
+            title="🔍 Metrox Bot — Commands",
             description="AI-powered multi-chain blockchain scam detection.",
             color=0x3B82F6,
         )
@@ -247,14 +247,14 @@ if HAS_DISCORD:
         embed.add_field(name="/sanctions <address>", value="Check OFAC sanctions status", inline=False)
         embed.add_field(name="/batch <addr1,addr2,...>", value="Quick scan up to 10 addresses", inline=False)
         embed.add_field(name="/help", value="Show this help message", inline=False)
-        embed.set_footer(text="github.com/ashishranjandas/kryptos")
+        embed.set_footer(text="github.com/ashishranjandas/Metrox")
         await interaction.followup.send(embed=embed)
 
 
 # ── Telegram Bot (alternative) ──────────────────────────────────────────────
 # Uses python-telegram-bot library
 
-TELEGRAM_TOKEN = os.getenv("KRYPTOS_TELEGRAM_TOKEN", "")
+TELEGRAM_TOKEN = os.getenv("Metrox_TELEGRAM_TOKEN", "")
 
 
 async def run_telegram_bot():
@@ -271,7 +271,7 @@ async def run_telegram_bot():
 
     async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await update.message.reply_text(
-            "🔍 *Kryptos Scam Detector*\n\n"
+            "🔍 *Metrox Scam Detector*\n\n"
             "Send /scan <address> to analyze a wallet.\n"
             "Send /sanctions <address> to check sanctions.\n\n"
             "Powered by AI • Multi-chain support",
@@ -344,7 +344,7 @@ async def run_telegram_bot():
     app.add_handler(CommandHandler("scan", scan))
     app.add_handler(CommandHandler("sanctions", sanctions_check))
 
-    print("Kryptos Telegram bot starting...")
+    print("Metrox Telegram bot starting...")
     await app.run_polling()
 
 
@@ -354,7 +354,7 @@ if __name__ == "__main__":
 
     if len(sys.argv) > 1 and sys.argv[1] == "telegram":
         if not TELEGRAM_TOKEN:
-            print("Set KRYPTOS_TELEGRAM_TOKEN environment variable")
+            print("Set Metrox_TELEGRAM_TOKEN environment variable")
             sys.exit(1)
         asyncio.run(run_telegram_bot())
     else:
@@ -362,6 +362,6 @@ if __name__ == "__main__":
             print("discord.py not installed. Run: pip install discord.py aiohttp")
             sys.exit(1)
         if not DISCORD_TOKEN:
-            print("Set KRYPTOS_DISCORD_TOKEN environment variable")
+            print("Set Metrox_DISCORD_TOKEN environment variable")
             sys.exit(1)
         client.run(DISCORD_TOKEN)

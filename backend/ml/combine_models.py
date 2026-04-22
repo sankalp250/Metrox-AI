@@ -12,7 +12,7 @@ from contract_risk import (
 )
 
 print("=" * 70)
-print("KRYPTOS - ENHANCED SCORING PIPELINE (RF + GNN + Contract Risk)")
+print("Metrox - ENHANCED SCORING PIPELINE (RF + GNN + Contract Risk)")
 print("=" * 70)
 
 # =========================

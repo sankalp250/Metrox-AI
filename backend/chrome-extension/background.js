@@ -1,4 +1,4 @@
-// ── Kryptos Chrome Extension — Background Service Worker ─────────────────────
+// ── Metrox Chrome Extension — Background Service Worker ─────────────────────
 
 // Handle messages from content scripts or popup
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
@@ -18,7 +18,7 @@ chrome.runtime.onInstalled.addListener((details) => {
       apiUrl: "http://localhost:8000",
       autoScan: true,
     });
-    console.log("Kryptos extension installed!");
+    console.log("Metrox extension installed!");
   }
 });
 

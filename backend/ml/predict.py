@@ -1,5 +1,5 @@
 """
-predict.py — Inference module for the Kryptos hybrid pipeline.
+predict.py — Inference module for the Metrox hybrid pipeline.
 
 Loads both trained models (Isolation Forest + Random Forest) and
 predicts scam risk for any wallet given its feature vector.
@@ -293,7 +293,7 @@ if __name__ == "__main__":
 
     print()
     print("=" * 55)
-    print("  KRYPTOS — Wallet Risk Prediction")
+    print("  Metrox — Wallet Risk Prediction")
     print("=" * 55)
 
     r1 = predict_wallet_risk(suspicious)

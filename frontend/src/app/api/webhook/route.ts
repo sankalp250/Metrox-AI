@@ -26,16 +26,16 @@ export async function POST(req: NextRequest) {
     switch (event.type) {
       case "checkout.session.completed": {
         const session = event.data.object as Stripe.Checkout.Session
-        const userId = session.metadata?.user_id
+        const userId = session.metadata?.userId
         const tier = session.metadata?.tier || "pro"
 
-        console.log("Checkout completed - userId:", userId, "tier:", tier)
+        console.log("📦 Checkout completed - userId:", userId, "tier:", tier)
 
         if (userId && tier) {
-          console.log(`Processing checkout completed for user ${userId}, tier: ${tier}`)
+          console.log(`🚀 Processing checkout completed for user ${userId}, tier: ${tier}`)
 
-          const apiUrl = process.env.NEXT_PUBLIC_API_URL || "https://kryptos-backend-uq36.onrender.com"
-          console.log("Calling backend webhook at:", `${apiUrl}/auth/webhook/subscription`)
+          const apiUrl = process.env.NEXT_PUBLIC_API_URL || "https://Metrox-backend-uq36.onrender.com"
+          console.log("🔗 Calling backend webhook at:", `${apiUrl}/auth/webhook/subscription`)
 
           const response = await fetch(`${apiUrl}/auth/webhook/subscription`, {
             method: "POST",
@@ -43,7 +43,7 @@ export async function POST(req: NextRequest) {
               "Content-Type": "application/json",
             },
             body: JSON.stringify({
-              user_id: parseInt(userId),
+              user_id: userId, // Keep user_id for the external API if it expects it, but get it from userId metadata
               tier: tier,
               stripe_customer_id: session.customer,
               stripe_subscription_id: session.subscription,
@@ -51,15 +51,15 @@ export async function POST(req: NextRequest) {
           })
 
           const responseText = await response.text()
-          console.log("Backend webhook response:", response.status, responseText)
+          console.log("📥 Backend webhook response:", response.status, responseText)
 
           if (!response.ok) {
-            console.error("Failed to update subscription:", responseText)
+            console.error("❌ Failed to update subscription via backend:", responseText)
           } else {
-            console.log("Subscription updated successfully")
+            console.log("✅ Subscription updated successfully via backend")
           }
         } else {
-          console.error("Missing userId or tier in metadata:", { userId, tier })
+          console.error("⚠️ Missing userId or tier in metadata:", { userId, tier })
         }
         break
       }

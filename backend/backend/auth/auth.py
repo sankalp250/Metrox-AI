@@ -1,5 +1,5 @@
 """
-Kryptos – Authentication helpers.
+Metrox – Authentication helpers.
 JWT creation / verification  +  Ethereum signature (SIWE) verification.
 """
 
@@ -68,7 +68,7 @@ def build_siwe_message(address: str, nonce: str, domain: str = "localhost") -> s
     return (
         f"{domain} wants you to sign in with your Ethereum account:\n"
         f"{address}\n\n"
-        f"Sign in to Kryptos – Web3 Wallet Risk Analysis\n\n"
+        f"Sign in to Metrox – Web3 Wallet Risk Analysis\n\n"
         f"URI: http://{domain}\n"
         f"Version: 1\n"
         f"Chain ID: 1\n"

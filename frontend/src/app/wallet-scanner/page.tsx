@@ -156,8 +156,8 @@ export default function WalletScannerPage() {
 
   const isFreeUser = !user || user.premium_tier === "free";
   const availableChains = isFreeUser
-    ? CHAINS.filter((c) => c.id === 1)
-    : CHAINS.filter((c) => c.id !== 84532 && c.id !== 11155111);
+    ? CHAINS.filter((c) => c.id === 1 || c.id === 11155111 || c.id === 17000)
+    : CHAINS;
 
   useEffect(() => {
     setMounted(true);
@@ -233,7 +233,7 @@ export default function WalletScannerPage() {
       const url = window.URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = `kryptos-report-${analysis.address}.pdf`;
+      link.download = `Metrox-report-${analysis.address}.pdf`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -356,7 +356,7 @@ export default function WalletScannerPage() {
                   ))}
                   {isFreeUser &&
                     CHAINS.filter(
-                      (c) => c.id !== 1 && c.id !== 84532 && c.id !== 11155111,
+                      (c) => c.id !== 1 && c.id !== 11155111 && c.id !== 17000,
                     ).map((chain) => (
                       <option
                         key={chain.id}

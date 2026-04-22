@@ -11,11 +11,11 @@ export async function GET(req: NextRequest) {
       return new NextResponse("Missing address parameter", { status: 400 });
     }
 
-    const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "https://kryptos-backend-uq36.onrender.com";
+    const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "https://Metrox-backend-uq36.onrender.com";
     const backendUrl = `${API_BASE_URL}/report/${address}/pdf?chain_id=${chain_id}`;
-    
+
     const backendHeaders: Record<string, string> = {};
-    
+
     const reqHeaders = await headers();
     const authHeader = reqHeaders.get("authorization");
     if (authHeader) {
@@ -37,7 +37,7 @@ export async function GET(req: NextRequest) {
       status: 200,
       headers: {
         "Content-Type": "application/pdf",
-        "Content-Disposition": `attachment; filename="kryptos-report-${address}.pdf"`
+        "Content-Disposition": `attachment; filename="Metrox-report-${address}.pdf"`
       }
     });
 

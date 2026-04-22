@@ -1,6 +1,6 @@
-/* Kryptos Content Script Styles */
+/* Metrox Content Script Styles */
 
-.kryptos-badge {
+.Metrox-badge {
   display: inline-flex !important;
   align-items: center !important;
   gap: 3px !important;
@@ -16,12 +16,12 @@
   line-height: 18px !important;
 }
 
-.kryptos-badge:hover {
+.Metrox-badge:hover {
   opacity: 0.85 !important;
 }
 
 /* Tooltip on hover */
-.kryptos-tooltip {
+.Metrox-tooltip {
   position: fixed;
   z-index: 999999;
   padding: 12px 16px;
@@ -36,17 +36,17 @@
   pointer-events: none;
 }
 
-.kryptos-tooltip .score-big {
+.Metrox-tooltip .score-big {
   font-size: 24px;
   font-weight: 800;
   margin-bottom: 4px;
 }
 
-.kryptos-tooltip .score-big.high { color: #ef4444; }
-.kryptos-tooltip .score-big.medium { color: #f59e0b; }
-.kryptos-tooltip .score-big.low { color: #22c55e; }
+.Metrox-tooltip .score-big.high { color: #ef4444; }
+.Metrox-tooltip .score-big.medium { color: #f59e0b; }
+.Metrox-tooltip .score-big.low { color: #22c55e; }
 
-.kryptos-tooltip .flags {
+.Metrox-tooltip .flags {
   margin-top: 6px;
   font-size: 11px;
   color: #f59e0b;

@@ -1,30 +1,30 @@
 import { MongoClient } from "mongodb";
 
-const MONGODB_URI = "mongodb+srv://0dayashish_db_user:xuyPXKKppwkXvV1t@kryptos.qlwiizw.mongodb.net/?appName=kryptos";
+const MONGODB_URI = "mongodb+srv://0dayashish_db_user:xuyPXKKppwkXvV1t@Metrox.qlwiizw.mongodb.net/?appName=Metrox";
 const EMAIL = "0day.ashish@gmail.com";
 const NEW_PLAN = "pro";
 
 async function updateUserPlan() {
   const client = new MongoClient(MONGODB_URI);
-  
+
   try {
     await client.connect();
     console.log("✓ Connected to MongoDB");
-    
-    const db = client.db("kryptos");
+
+    const db = client.db("Metrox");
     const usersCollection = db.collection("user");
-    
+
     // Find user by email
     const user = await usersCollection.findOne({ email: EMAIL });
-    
+
     if (!user) {
       console.log(`✗ User with email ${EMAIL} not found`);
       return;
     }
-    
+
     console.log(`Found user: ${user.email} (ID: ${user._id})`);
     console.log(`Current plan: ${user.plan || "free"}`);
-    
+
     // Update user plan
     const result = await usersCollection.updateOne(
       { email: EMAIL },
@@ -35,10 +35,10 @@ async function updateUserPlan() {
         },
       }
     );
-    
+
     if (result.modifiedCount === 1) {
       console.log(`✓ Successfully updated user plan to: ${NEW_PLAN}`);
-      
+
       // Verify update
       const updatedUser = await usersCollection.findOne({ email: EMAIL });
       console.log(`Verified new plan: ${updatedUser?.plan}`);

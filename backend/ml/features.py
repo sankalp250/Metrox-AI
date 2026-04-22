@@ -1,5 +1,5 @@
 """
-features.py — Feature column definitions for the Kryptos training pipeline.
+features.py — Feature column definitions for the Metrox training pipeline.
 
 Two column sets are maintained:
     1. RAW_COLUMNS       — the exact column names from the BigQuery export CSV.

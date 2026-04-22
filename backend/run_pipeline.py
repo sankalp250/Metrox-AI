@@ -1,5 +1,5 @@
 """
-run_pipeline.py — Full Kryptos Hybrid ML Training Pipeline.
+run_pipeline.py — Full Metrox Hybrid ML Training Pipeline.
 
 Runs Stage 1 (Isolation Forest) → Stage 2 (Random Forest) end-to-end,
 then validates with a quick inference test.
@@ -134,7 +134,7 @@ def generate_synthetic_csvs(
 # ══════════════════════════════════════════════════════════════════════════════
 
 def main():
-    parser = argparse.ArgumentParser(description="Kryptos Hybrid ML Pipeline")
+    parser = argparse.ArgumentParser(description="Metrox Hybrid ML Pipeline")
     parser.add_argument(
         "--synthetic", action="store_true",
         help="Generate synthetic CSV data before training (for testing)",
@@ -143,7 +143,7 @@ def main():
 
     print()
     print("=" * 62)
-    print("  KRYPTOS — Hybrid ML Training Pipeline")
+    print("  Metrox — Hybrid ML Training Pipeline")
     print("  Stage 1: Isolation Forest (unsupervised)")
     print("  Stage 2: Random Forest   (supervised)")
     print("=" * 62)

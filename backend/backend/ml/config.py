@@ -1,5 +1,5 @@
 """
-Kryptos ML configuration — chain and API settings.
+Metrox ML configuration — chain and API settings.
 """
 import os
 
@@ -30,7 +30,8 @@ SUPPORTED_CHAINS = [
     {"id": 324,    "name": "zkSync Era",              "short": "ZKSYNC",   "explorer": "https://explorer.zksync.io",            "native": "ETH"},
     {"id": 5000,   "name": "Mantle",                  "short": "MNT",      "explorer": "https://explorer.mantle.xyz",           "native": "MNT"},
     {"id": 534352, "name": "Scroll",                  "short": "SCROLL",   "explorer": "https://scrollscan.com",                "native": "ETH"},
-    {"id": 11155111, "name": "Sepolia (Testnet)",     "short": "SEP",      "explorer": "https://sepolia.etherscan.io",          "native": "ETH"},
+    {"id": 11155111, "name": "Sepolia Testnet",          "short": "SEP",      "explorer": "https://sepolia.etherscan.io",          "native": "ETH"},
+    {"id": 17000,    "name": "Ethereum Testnet",         "short": "HOLESKY",  "explorer": "https://holesky.etherscan.io",          "native": "ETH"},
 ]
 
 def get_chain_by_id(chain_id: int) -> dict:

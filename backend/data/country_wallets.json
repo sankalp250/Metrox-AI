@@ -514,7 +514,7 @@
       "Etherscan labeled addresses",
       "Exchange public wallet disclosures",
       "DeFi protocol documentation",
-      "Kryptos known_labels.py"
+      "Metrox known_labels.py"
     ],
     "notes": "Trust scores are based on entity reputation, regulatory standing, and on-chain history. Scores range from 0-100 (higher = more trusted). Country assignment is based on the entity's HQ or legal jurisdiction."
   }

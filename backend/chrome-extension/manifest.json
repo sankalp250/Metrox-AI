@@ -1,9 +1,12 @@
 {
   "manifest_version": 3,
-  "name": "Kryptos — Blockchain Risk Scanner",
+  "name": "Metrox — Blockchain Risk Scanner",
   "version": "1.0.0",
   "description": "AI-powered scam detection for blockchain addresses. Hover over any address on Etherscan to see its risk score.",
-  "permissions": ["activeTab", "storage"],
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
   "host_permissions": [
     "http://localhost:8000/*",
     "https://*.etherscan.io/*",
@@ -31,8 +34,12 @@
         "https://*.basescan.org/*",
         "https://*.optimistic.etherscan.io/*"
       ],
-      "js": ["content.js"],
-      "css": ["content.css"]
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ]
     }
   ],
   "background": {

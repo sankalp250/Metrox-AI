@@ -281,14 +281,14 @@ export default function TaglineSection() {
 
       <div className="relative z-10 mx-auto max-w-6xl">
         <p className="font-sans text-xs uppercase tracking-[0.4em] text-[var(--text-secondary)]">
-          [What is Kryptos?]
+          [What is Metrox?]
         </p>
 
         <h2
           ref={headingRef}
           className="mt-8 max-w-full font-sans text-4xl leading-tight tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-6xl"
         >
-          Kryptos connects wallet flows, risk signals, and compliance data into
+          Metrox connects wallet flows, risk signals, and compliance data into
           one intelligence layer — catching threats before they escalate.
         </h2>
 

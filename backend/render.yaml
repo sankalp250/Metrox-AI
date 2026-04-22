@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: kryptos-backend
+    name: Metrox-backend
     runtime: python
     rootDir: backend
     buildCommand: pip install -r requirements.txt

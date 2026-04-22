@@ -46,7 +46,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      const onboardingComplete = localStorage.getItem("kryptos_onboarding_complete");
+      const onboardingComplete = localStorage.getItem("Metrox_onboarding_complete");
       setIsOnboardingComplete(onboardingComplete === "true");
     }
   }, []);
@@ -75,7 +75,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   const completeOnboarding = useCallback(() => {
     setIsOnboardingComplete(true);
-    localStorage.setItem("kryptos_onboarding_complete", "true");
+    localStorage.setItem("Metrox_onboarding_complete", "true");
   }, []);
 
   const updateProfile = useCallback(async (data: Partial<UserProfile>) => {
@@ -92,8 +92,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       id: session.user.id as string,
       email: session.user.email,
       is_email_verified: session.user.emailVerified ?? false,
-      premium_tier: (session.user as any).premium_tier || "free",
-      subscription_status: (session.user as any).subscription_status || "active",
+      premium_tier: planData?.plan || (session.user as any).premium_tier || "free",
+      subscription_status: planData?.subscription_status || (session.user as any).subscription_status || "active",
       created_at: session.user.createdAt.toISOString(),
       avatar_url: session.user.image,
       display_name: session.user.name,

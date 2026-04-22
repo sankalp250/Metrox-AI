@@ -1,7 +1,7 @@
 # NLP Smart Contract Audit Analysis - Integration Guide
 
 ## Overview
-Integrated OpenAI-powered NLP analysis for smart contract audit reports into Kryptos. This feature automatically extracts vulnerabilities, classifies severity, and generates summaries from raw audit text.
+Integrated OpenAI-powered NLP analysis for smart contract audit reports into Metrox. This feature automatically extracts vulnerabilities, classifies severity, and generates summaries from raw audit text.
 
 ## Files Added/Modified
 

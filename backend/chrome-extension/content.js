@@ -1,10 +1,10 @@
-// ── Kryptos Chrome Extension — Content Script ───────────────────────────────
+// ── Metrox Chrome Extension — Content Script ───────────────────────────────
 // Injects risk badges next to Ethereum addresses on block explorer pages.
 
 (function () {
   "use strict";
 
-  const KRYPTOS_CLASS = "kryptos-badge";
+  const Metrox_CLASS = "Metrox-badge";
   const API_URL_KEY = "apiUrl";
   const DEFAULT_API = "http://localhost:8000";
   const CACHE_TTL = 5 * 60 * 1000; // 5 minutes
@@ -35,7 +35,7 @@
 
       const address = match[1].toLowerCase();
       if (processed.has(address)) return;
-      if (link.querySelector(`.${KRYPTOS_CLASS}`)) return;
+      if (link.querySelector(`.${Metrox_CLASS}`)) return;
 
       processed.add(address);
       injectBadge(link, address);
@@ -46,7 +46,7 @@
   async function injectBadge(element, address) {
     // Create placeholder badge
     const badge = document.createElement("span");
-    badge.className = KRYPTOS_CLASS;
+    badge.className = Metrox_CLASS;
     badge.style.cssText = `
       display: inline-flex;
       align-items: center;
@@ -63,7 +63,7 @@
     badge.textContent = "⏳";
     badge.style.background = "#262626";
     badge.style.color = "#737373";
-    badge.title = "Kryptos: Loading...";
+    badge.title = "Metrox: Loading...";
 
     element.parentNode.insertBefore(badge, element.nextSibling);
 
@@ -84,9 +84,9 @@
       badge.style.background = bg;
       badge.style.color = fg;
       badge.textContent = `${icon} ${score}`;
-      badge.title = `Kryptos Risk Score: ${score}/100 (${label})`;
+      badge.title = `Metrox Risk Score: ${score}/100 (${label})`;
 
-      // Click to open Kryptos dashboard
+      // Click to open Metrox dashboard
       badge.addEventListener("click", (e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -95,7 +95,7 @@
 
     } catch (err) {
       badge.textContent = "❓";
-      badge.title = `Kryptos: ${err.message}`;
+      badge.title = `Metrox: ${err.message}`;
       badge.style.background = "#1c1917";
       badge.style.color = "#78716c";
     }

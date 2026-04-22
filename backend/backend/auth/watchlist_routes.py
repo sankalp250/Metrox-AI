@@ -1,5 +1,5 @@
 """
-Kryptos – Authenticated watchlist CRUD routes.
+Metrox – Authenticated watchlist CRUD routes.
 All routes require a valid JWT in Authorization: Bearer <token>.
 
 GET    /watchlist/items             → list user's watchlist

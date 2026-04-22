@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY?.trim()
-const KRYPTOS_API_URL = (process.env.KRYPTOS_API_URL || process.env.NEXT_PUBLIC_API_URL || "https://kryptos-backend-uq36.onrender.com").trim()
+const Metrox_API_URL = (process.env.Metrox_API_URL || process.env.NEXT_PUBLIC_API_URL || "https://Metrox-backend-uq36.onrender.com").trim()
 
 type Role = "user" | "model" | "system"
 
@@ -109,7 +109,7 @@ async function getPriceContext(question: string): Promise<string> {
 
 async function getWalletRiskContext(walletAddress: string, chainId: number): Promise<string> {
   try {
-    const url = `${KRYPTOS_API_URL}/analyze/${walletAddress}?chain_id=${chainId}`
+    const url = `${Metrox_API_URL}/analyze/${walletAddress}?chain_id=${chainId}`
     const res = await fetch(url, {
       headers: { "Content-Type": "application/json" },
       signal: AbortSignal.timeout(3000)
@@ -178,7 +178,7 @@ ${toolContext || "No additional real-time context available."}`
   }
 
   const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${GEMINI_API_KEY}`
-  
+
   const res = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -200,7 +200,7 @@ ${toolContext || "No additional real-time context available."}`
 
   const data = await res.json()
   const reply = data.candidates?.[0]?.content?.parts?.[0]?.text
-  
+
   if (!reply) {
     throw new Error("Empty response from Gemini")
   }
@@ -220,14 +220,14 @@ export async function POST(req: NextRequest) {
 
     const latestQuestion = extractLatestUserMessage(messages)
     const toolContext = await buildToolContext(latestQuestion, chainId)
-    
+
     const reply = await callGemini(messages, toolContext)
 
     return NextResponse.json({ reply })
   } catch (error) {
     console.error("Chat route error:", error)
     return NextResponse.json(
-      { 
+      {
         error: error instanceof Error ? error.message : "Failed to generate chatbot response",
         fallback: "Metrox AI is having trouble connecting to the intelligence engine. Please try again later."
       },

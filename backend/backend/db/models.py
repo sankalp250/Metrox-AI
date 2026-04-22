@@ -1,5 +1,5 @@
 """
-Kryptos – Database models (SQLAlchemy).
+Metrox – Database models (SQLAlchemy).
 Tables: users, watchlist_items, shared_reports
 
 Supports Neon PostgreSQL (via DATABASE_URL env var) with SQLite fallback.

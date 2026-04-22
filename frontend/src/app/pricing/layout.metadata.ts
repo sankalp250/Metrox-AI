@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "KRYPTOS — Pricing",
+  title: "Metrox — Pricing",
   description: "Choose your plan",
 }

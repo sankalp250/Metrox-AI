@@ -169,8 +169,8 @@ export default function AccountsTable({
                 <td className="px-4 py-3">{getNetworkBadge(wallet.network)}</td>
                 <td className="px-4 py-3">
                   <div>
-                    <p className="font-medium text-white">{wallet.balance.toFixed(4)} {wallet.network}</p>
-                    <p className="text-xs text-gray-600">{formatCurrency(wallet.balanceUsd)}</p>
+                    <p className="font-medium text-white">{(wallet.balance ?? 0).toFixed(4)} {wallet.network}</p>
+                    <p className="text-xs text-gray-600">{formatCurrency(wallet.balanceUsd ?? 0)}</p>
                   </div>
                 </td>
                 <td className="px-4 py-3">{getRiskBadge(wallet.riskScore, wallet.riskLabel)}</td>

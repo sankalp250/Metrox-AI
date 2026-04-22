@@ -166,7 +166,7 @@ export default function UseCasesSection() {
             A versatile suite for every stakeholder in Web3
           </h2>
           <p className="mt-6 font-sans text-lg leading-relaxed text-[var(--text-secondary)]">
-            From everyday crypto users to exchange compliance teams — Kryptos
+            From everyday crypto users to exchange compliance teams — Metrox
             provides the intelligence layer that makes blockchain safety
             accessible.
           </p>

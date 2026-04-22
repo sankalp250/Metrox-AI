@@ -8,7 +8,7 @@ import { useSession } from "@/lib/session"
 import { Check, X, Zap, Shield, Globe, CreditCard, Users, FileText, Server, ChevronRight, ArrowRight, CheckCircle2, Crown, Loader2, User } from "lucide-react"
 import { cn } from "@/lib/utils"
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "https://kryptos-backend-uq36.onrender.com"
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "https://Metrox-backend-uq36.onrender.com"
 
 const sidebarItems = [
   { id: "dashboard", label: "Dashboard", icon: "LayoutDashboard", href: "/dashboard" },
@@ -39,7 +39,7 @@ const plans = [
     name: "Free",
     price: "$0",
     period: "forever",
-    description: "Perfect for exploring Kryptos",
+    description: "Perfect for exploring Metrox",
     gradient: "from-gray-800 to-gray-900",
     features: [
       { name: "5 scans/day", included: true },
@@ -282,7 +282,7 @@ export default function PricingPage() {
         <div className="mx-auto max-w-4xl px-6">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-white font-quicktext">API Access</h2>
-            <p className="mt-2 text-gray-400">Build Kryptos into your products</p>
+            <p className="mt-2 text-gray-400">Build Metrox into your products</p>
           </div>
 
           <div className="grid gap-4 md:grid-cols-3">
@@ -322,7 +322,7 @@ export default function PricingPage() {
             <div className="inline-flex items-center justify-center rounded-xl bg-white/10 p-3 mb-4">
               <Users className="h-6 w-6 text-white" />
             </div>
-            <h2 className="text-2xl font-bold text-white">Kryptos Guard</h2>
+            <h2 className="text-2xl font-bold text-white">Metrox Guard</h2>
             <p className="mt-2 text-gray-400">Chrome extension for instant risk analysis</p>
 
             <div className="mt-6 flex items-center justify-center gap-8">
@@ -367,7 +367,7 @@ export default function PricingPage() {
       <section className="border-t border-white/5 py-20">
         <div className="mx-auto max-w-2xl px-6 text-center">
           <h2 className="text-3xl font-bold text-white">Ready to get started?</h2>
-          <p className="mt-2 text-gray-400">Join thousands of users trusting Kryptos for blockchain intelligence</p>
+          <p className="mt-2 text-gray-400">Join thousands of users trusting Metrox for blockchain intelligence</p>
           <div className="mt-8 flex justify-center gap-4">
             <button className="rounded-lg bg-white px-6 py-3 font-medium text-black hover:bg-gray-200 flex items-center gap-2">
               Start Free <ArrowRight className="h-4 w-4" />
@@ -386,9 +386,9 @@ export default function PricingPage() {
             <div className="flex h-6 w-6 items-center justify-center rounded bg-white">
               <span className="text-xs font-bold text-black">K</span>
             </div>
-            <span className="text-sm font-medium text-gray-400">KRYPTOS</span>
+            <span className="text-sm font-medium text-gray-400">Metrox</span>
           </div>
-          <p className="text-xs text-gray-600">© 2026 KRYPTOS. Blockchain Intelligence Platform.</p>
+          <p className="text-xs text-gray-600">© 2026 Metrox. Blockchain Intelligence Platform.</p>
         </div>
       </footer>
     </div>

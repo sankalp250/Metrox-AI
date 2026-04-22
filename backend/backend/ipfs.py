@@ -31,7 +31,7 @@ def pin_report_to_ipfs(report_data: dict, wallet_address: str) -> str:
 
     body = {
         "pinataMetadata": {
-            "name": f"kryptos-report-{wallet_address[:10]}",
+            "name": f"Metrox-report-{wallet_address[:10]}",
             "keyvalues": {
                 "wallet": wallet_address,
                 "risk_score": str(report_data.get("risk_score", 0)),
@@ -39,7 +39,7 @@ def pin_report_to_ipfs(report_data: dict, wallet_address: str) -> str:
             },
         },
         "pinataContent": {
-            "kryptos_version": "4.0.0",
+            "Metrox_version": "4.0.0",
             "wallet": wallet_address,
             "risk_score": report_data.get("risk_score"),
             "risk_label": report_data.get("risk_label"),
