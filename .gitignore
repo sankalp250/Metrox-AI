@@ -1,0 +1,46 @@
+# Metrox AI Master Gitignore
+
+# Dependencies
+node_modules/
+.venv/
+backend/backend/.venv/
+.next/
+out/
+build/
+dist/
+
+# Environment Variables (SENSITIVE)
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env
+contracts/.env
+
+# Databases & Caches
+*.db
+*.sqlite
+metrox.db
+kryptos.db
+.cache/
+data/*.json
+data/*.csv
+!data/country_wallets.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Hardhat/Contracts
+artifacts/
+cache/
+typechain-types/
+
+# Misc
+*.log
+.DS_Store
+.vercel
+*.tsbuildinfo
+next-env.d.ts
